@@ -26,3 +26,4 @@ packages/sdk/dist/
 # misc
 *.tsbuildinfo
 .DS_Store
+.env*
