@@ -1,6 +1,6 @@
 # LLMRateLimit
 
-Community-tracked rate limits for **free AI provider tiers** — OpenAI, Gemini, Groq, Mistral, Together, Hugging Face, Cohere, OpenRouter — plus **`@llmratelimit/sdk`**, a tiny zero-dependency TypeScript SDK with exponential backoff that *respects those limits*: full-jitter retries, `Retry-After` honoring, provider fallback chains, and per-provider circuit breakers.
+Community-tracked rate limits for **free AI provider tiers**: OpenAI, Gemini, Groq, Mistral, Together, Hugging Face, Cohere, OpenRouter — plus **`@llmratelimit/sdk`**, a tiny zero-dependency TypeScript SDK with exponential backoff that *respects those limits*: full-jitter retries, `Retry-After` honoring, provider fallback chains, and per-provider circuit breakers.
 
 **No API keys. Ever.** The SDK handles provider *names*, error *codes* and timings; your keys stay in your own closures. The dashboard stores optional keys only if you explicitly save them — encrypted at rest, masked in every response.
 
@@ -8,11 +8,11 @@ Community-tracked rate limits for **free AI provider tiers** — OpenAI, Gemini,
 
 ## The dashboard (this repo = a Next.js 15 app)
 
-- `/` — the public reference table: rpm / tpm / daily cap / reset pills per provider, notes, source links, and an honest **verified** vs **community-reported** badge (everything ships as community-reported; `verified_at` is `null` until a real verification happens — never fabricated).
+- `/` — the public reference table: rpm / tpm / daily cap / reset pills per provider, notes, source links, and an honest **verified** vs **community-reported** badge (everything ships as community-reported; `verified_at` is `null` until a real verification happens, never fabricated).
 - `/providers/[name]` — per-provider detail + snapshot history table (with an ASCII sparkline over stored snapshots).
 - `/docs` — SDK usage docs.
 - `/account` — login-required key locker: AES-256-GCM encrypted storage, masked previews (first 4 + last 4) only, add/delete.
-- `GET /api/limits?provider=X` — public JSON, zod-validated, no auth. Unknown provider → 404 JSON. **Rate limited per IP at 60 req/min** via an in-memory bucket — honest limitation: it is per-instance, resets on deploy, and is not distributed. It is a politeness throttle, not a security boundary.
+- `GET /api/limits?provider=X` — public JSON, zod-validated, no auth. Unknown provider → 404 JSON. **Rate limited per IP at 60 req/min** via an in-memory bucket; honest limitation: it is per-instance, resets on deploy, and is not distributed. It is a politeness throttle, not a security boundary.
 
 ### Data model & where truth lives
 
