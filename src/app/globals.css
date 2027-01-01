@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* Dark mode is class-based (html.dark) — toggled by ThemeToggle, persisted in localStorage. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-porcelain: #faf7f2;
+  --color-ink: #17140f;
+  --color-ink-soft: #4a443b;
+  --color-amber: #f59e0b;
+  --color-rose: #9f4a5e;
+  --color-line: #e4ddd1;
+  --color-night: #14110c;
+  --color-night-card: #1e1a13;
+  --color-night-line: #322c22;
+  --color-night-ink: #f0eadd;
+  --color-night-soft: #a89f8e;
+  --font-display: Georgia, "Iowan Old Style", "Times New Roman", ui-serif, serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+:root {
+  --bg: #faf7f2;
+  --fg: #17140f;
+  --fg-soft: #4a443b;
+  --card: #ffffff;
+  --line: #e4ddd1;
+  --accent: #f59e0b;
+  --accent-ink: #7c5205;
+}
+
+html.dark {
+  --bg: #14110c;
+  --fg: #f0eadd;
+  --fg-soft: #a89f8e;
+  --card: #1e1a13;
+  --line: #322c22;
+  --accent: #f59e0b;
+  --accent-ink: #ffd58a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-ui {
+  font-family: var(--font-mono);
+}
+
+/* mono uppercase micro-label */
+.micro-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.6875rem;
+  color: var(--fg-soft);
+}
+
+.card {
+  background-color: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+
+.pill-verified {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pill-community {
+  border-color: #9f4a5e;
+  color: #9f4a5e;
+}
+
+html.dark .pill-community {
+  border-color: #d98a9c;
+  color: #d98a9c;
+}
+
+.pill-value {
+  color: var(--fg);
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.rule-accent {
+  height: 3px;
+  width: 3.5rem;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.input-field {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.9rem;
+  color: var(--fg);
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #17140f;
+  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-accent:hover {
+  filter: brightness(0.95);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+}
+
+a {
+  color: inherit;
+}

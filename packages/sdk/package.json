@@ -1,0 +1,57 @@
+{
+  "name": "@llmratelimit/sdk",
+  "version": "0.1.0",
+  "description": "Community-tracked rate-limit awareness for LLM providers: full-jitter backoff that honors Retry-After, provider fallback chains, per-provider circuit breakers, and structured telemetry that never touches your API keys.",
+  "license": "MIT",
+  "author": "webdevshayan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webdevshayan/llmratelimit.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://github.com/webdevshayan/llmratelimit#readme",
+  "keywords": [
+    "llm",
+    "rate-limit",
+    "backoff",
+    "retry",
+    "circuit-breaker",
+    "fallback",
+    "openai",
+    "gemini",
+    "groq",
+    "429"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "cd ../.. && npx vitest run tests/backoff.test.ts tests/circuit.test.ts tests/fallback.integration.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "~5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true
+  }
+}

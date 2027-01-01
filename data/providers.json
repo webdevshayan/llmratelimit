@@ -1,0 +1,93 @@
+{
+  "$comment": "Community-tracked rate limits for free AI API tiers. Canonical data lives HERE — the dashboard API has no write path. Edits happen via pull requests to this file (PR-reviewed by design). Every value is community-reported unless verified_at is a real ISO timestamp; verified_at must never be fabricated — null means 'not independently verified'. Numbers that are genuinely unknown are null, not guessed. rpm = requests per minute, tpm = tokens per minute, daily_cap = requests per day (or per reset_window when noted).",
+  "providers": [
+    {
+      "name": "openai",
+      "label": "OpenAI (free tier)",
+      "rpm": 3,
+      "tpm": null,
+      "daily_cap": 200,
+      "reset_window": "daily",
+      "notes": "Free tier on the gpt-4o-mini family: ~3 RPM and a daily request cap (community-reported; limits vary per model and are lowered without notice). Verify at source.",
+      "source_url": "https://platform.openai.com/docs/limits",
+      "verified_at": null
+    },
+    {
+      "name": "gemini",
+      "label": "Google Gemini (free tier)",
+      "rpm": 10,
+      "tpm": 250000,
+      "daily_cap": 250,
+      "reset_window": "daily",
+      "notes": "gemini-2.5-flash free tier, community-reported: ~10 RPM, 250k TPM, 250 requests/day. Limits differ per model and were reduced sharply in 2025 — check the source table for your exact model.",
+      "source_url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "verified_at": null
+    },
+    {
+      "name": "groq",
+      "label": "Groq (free tier)",
+      "rpm": 30,
+      "tpm": 6000,
+      "daily_cap": 14400,
+      "reset_window": "daily",
+      "notes": "Per-model limits; community-reported values for llama-3.3-70b-versatile. Groq publishes exact RPM/TPM/RPD per model on the source page — always check your model there.",
+      "source_url": "https://console.groq.com/docs/rate-limits",
+      "verified_at": null
+    },
+    {
+      "name": "mistral",
+      "label": "Mistral (free tier)",
+      "rpm": 60,
+      "tpm": 500000,
+      "daily_cap": null,
+      "reset_window": null,
+      "notes": "Free 'Experiment' plan is throttled at roughly 1 request/second (community-reported as ~60 RPM) with a large tokens-per-minute allowance; no published daily cap. Paid tiers scale up.",
+      "source_url": "https://docs.mistral.ai/",
+      "verified_at": null
+    },
+    {
+      "name": "together",
+      "label": "Together AI (free models)",
+      "rpm": null,
+      "tpm": null,
+      "daily_cap": null,
+      "reset_window": null,
+      "notes": "Free-model endpoints are heavily rate-limited and the exact numbers change frequently — deliberately left null rather than guessed. Check the source page for current free-tier limits.",
+      "source_url": "https://docs.together.ai/docs/rate-limits",
+      "verified_at": null
+    },
+    {
+      "name": "huggingface",
+      "label": "Hugging Face (Inference Providers)",
+      "rpm": null,
+      "tpm": null,
+      "daily_cap": null,
+      "reset_window": "monthly",
+      "notes": "Free tier includes small monthly inference credits routed through provider partners; per-provider rate limits apply on top. Exact request caps are dynamic — values intentionally null.",
+      "source_url": "https://huggingface.co/docs/api-inference/rate-limits",
+      "verified_at": null
+    },
+    {
+      "name": "cohere",
+      "label": "Cohere (trial key)",
+      "rpm": 20,
+      "tpm": null,
+      "daily_cap": 1000,
+      "reset_window": "monthly",
+      "notes": "Trial keys: ~20 calls/min and 1,000 calls per month, community-reported. The monthly cap is what 'daily_cap' carries here (see reset_window). Production keys have separate limits.",
+      "source_url": "https://docs.cohere.com/docs/rate-limits",
+      "verified_at": null
+    },
+    {
+      "name": "openrouter",
+      "label": "OpenRouter (free models)",
+      "rpm": 20,
+      "tpm": null,
+      "daily_cap": 50,
+      "reset_window": "daily",
+      "notes": "Models tagged ':free': ~20 RPM and 50 requests/day (community-reported; rises to ~1,000/day once you have a small credit balance). Shared pool — expect bursts of 429s.",
+      "source_url": "https://openrouter.ai/docs/limits",
+      "verified_at": null
+    }
+  ]
+}

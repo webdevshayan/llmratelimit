@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  root:
+    name: root — typecheck, tests, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Type check
+        run: npm run type:check
+      - name: Tests (SDK + dashboard API)
+        run: npm test -- --run
+      - name: Build (Next.js)
+        run: npm run build
+
+  sdk:
+    name: sdk — install, build, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install (root workspace deps — sdk tests run via the root vitest)
+        run: npm ci
+      - name: Install sdk deps
+        run: npm --prefix packages/sdk ci
+      - name: Build sdk (cjs + esm + types)
+        run: npm --prefix packages/sdk run build
+      - name: Test sdk
+        run: npm --prefix packages/sdk run test
