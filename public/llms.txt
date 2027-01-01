@@ -1,0 +1,26 @@
+# LLMRateLimit
+
+Community-tracked rate limits for the free tiers of AI APIs: OpenAI, Gemini,
+Groq, Mistral, Together, Hugging Face, Cohere, OpenRouter. Each provider gets
+an RPM / TPM / daily-cap reference row with a reset window, notes, source
+links, and an honest "community-reported" vs "verified" badge — values ship
+as community-reported and are only upgraded to verified by a real check,
+never fabricated. Corrections are made by pull request against the committed
+data/providers.json file; the API has no write path for limits.
+
+Also home of @llmratelimit/sdk, a zero-dependency TypeScript SDK with
+exponential backoff that respects those limits: full-jitter retries,
+Retry-After honoring, provider fallback chains, and per-provider circuit
+breakers. The SDK handles provider names, error codes and timings only —
+API keys stay in your own code.
+
+Live site: https://llmratelimit.vercel.app
+
+## Key links
+
+- Reference table (home): https://llmratelimit.vercel.app/
+- SDK docs: https://llmratelimit.vercel.app/docs
+- Per-provider pages: https://llmratelimit.vercel.app/providers/{name}
+  (openai, gemini, groq, mistral, together, huggingface, cohere, openrouter)
+- Public JSON API: GET https://llmratelimit.vercel.app/api/limits?provider=X
+- Source: https://github.com/webdevshayan/llmratelimit

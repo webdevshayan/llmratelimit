@@ -12,6 +12,26 @@ export const metadata: Metadata = {
 
 const themeBoot = `(function(){try{var t=localStorage.getItem('llmrl-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}})();`;
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "LLMRateLimit",
+      url: "https://llmratelimit.vercel.app",
+      description:
+        "Community-tracked rate limits for free tiers of OpenAI, Gemini, Groq, Mistral and friends.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "LLMRateLimit",
+      url: "https://llmratelimit.vercel.app",
+      description:
+        "Rate-limit reference table plus @llmratelimit/sdk, a zero-dependency TypeScript SDK with backoff and provider fallback that respects those limits.",
+    },
+  ],
+};
+
 const NAV = [
   { href: "/", label: "Limits" },
   { href: "/docs", label: "SDK Docs" },
@@ -22,6 +42,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
       </head>
       <body className="antialiased">
